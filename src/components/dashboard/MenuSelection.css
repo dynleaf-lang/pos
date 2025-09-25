@@ -1,0 +1,395 @@
+/* MenuSelection Component Styles */
+
+/* Main container */
+.menu-selection {
+  background: #f8fafc;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Ensure the right cart column is above the left menu grid to avoid click-through */
+.pos-right-col {
+  position: relative;
+  z-index: 20;
+}
+
+/* Header styling */
+.menu-header {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-radius: 12px 12px 0 0;
+  padding: 1rem;
+}
+
+/* Categories container placed under header, aligned to grid */
+.category-nav-container {
+  margin-top: -0.25rem; /* visually tuck closer to header bottom */
+  margin-bottom: 0.75rem;
+  /* Align left/right edges with .row.g-3 (which uses negative margins) */
+  margin-left: calc(var(--bs-gutter-x, 1rem) / -2);
+  margin-right: calc(var(--bs-gutter-x, 1rem) / -2);
+  padding-left: calc(var(--bs-gutter-x, 1rem) / 2);
+  padding-right: calc(var(--bs-gutter-x, 1rem) / 2);
+}
+
+/* Vertical category sidebar */
+.category-sidebar-col {
+  height: calc(100vh - 200px);
+  max-width: 170px; /* cap width */
+  flex: 0 0 170px; /* slimmer sidebar */
+}
+
+.category-sidebar {
+  position: sticky;
+  top: 96px; /* below the sticky header area (adjust if header height changes) */
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0px; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.category-sidebar-header {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.5rem 0.5rem 0.75rem;
+}
+
+.category-vertical .nav-link {
+  border-radius: 0px;
+  margin: 0.15rem 0;
+  color: #2d3748;
+  border: 1px solid transparent;
+  padding: 0.4rem 0.65rem;
+}
+
+.category-vertical .nav-link:hover {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.category-vertical .nav-link.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff; 
+  box-shadow: none
+}
+
+/* Let items column reclaim a bit more width */
+.items-col {
+  padding-left: 0.25rem;
+}
+
+/* Responsive: let sidebar flow normally on tablet/mobile */
+@media (max-width: 992px) {
+  .category-sidebar-col {
+    height: auto;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+  .category-sidebar {
+    position: static;
+    top: auto;
+    max-height: none;
+  }
+  .items-col {
+    padding-left: 0.75rem;
+  }
+}
+
+/* Category navigation */
+.category-nav {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 transparent;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+}
+
+/* Wrapper to enforce left alignment and enable smooth horizontal scroll */
+.category-nav-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 transparent;
+  padding: 0.25rem 0.25rem 0 0; /* slight top padding to match header rhythm */
+}
+
+.category-nav-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.category-nav-wrap::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.category-nav::-webkit-scrollbar {
+  height: 4px;
+}
+
+.category-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category-nav::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 2px;
+}
+
+.category-nav::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+.category-nav .nav-item { flex: 0 0 auto; }
+
+.category-nav .nav-link {
+  border-radius: 999px;
+  margin-right: 0.5rem;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #2d3748;
+  padding: 0.4rem 0.8rem;
+}
+
+.category-nav .nav-link:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+  border-color: #cbd5e0;
+}
+
+.category-nav .nav-link.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* Reduce extra padding around the pills row */
+.menu-header .category-nav {
+  padding-top: 0.25rem;
+}
+
+/* Menu items container */
+.menu-items-container {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 transparent;
+}
+
+.menu-items-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menu-items-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.menu-items-container::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.menu-items-container::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Menu item cards */
+.menu-item-card {
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+  background: white;
+  position: relative;
+}
+
+.menu-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+}
+
+/* Hover overlay effect */
+.menu-item-card .hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(102, 126, 234, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 12px;
+  z-index: 2;
+  pointer-events: none; /* Do not block clicks; let Card onClick handle */
+}
+
+.menu-item-card:hover .hover-overlay {
+  opacity: 1;
+}
+
+/* Card with items in cart styling */
+.menu-item-card.in-cart {
+  border: 2px solid #28a745;
+  background: rgba(40, 167, 69, 0.05);
+}
+
+.menu-item-card.in-cart:hover {
+  border-color: #1e7e34;
+  box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+}
+
+.menu-item-card .card-img-top {
+  transition: transform 0.3s ease;
+}
+
+.menu-item-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* Card badges */
+.menu-item-card .badge {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.menu-item-card .badge.bg-primary {
+  background: rgba(102, 126, 234, 0.9) !important;
+  color: white;
+}
+
+.menu-item-card .badge.bg-success {
+  background: rgba(72, 187, 120, 0.9) !important;
+  color: white;
+}
+
+/* Action buttons */
+.menu-item-card .btn {
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.menu-item-card .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.menu-item-card .btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+}
+
+.menu-item-card .btn-primary:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.menu-item-card .btn-outline-secondary:hover {
+  background: #f7fafc;
+  border-color: #a0aec0;
+  color: #4a5568;
+}
+
+.menu-item-card .btn-outline-warning:hover {
+  background: #fffbeb;
+  border-color: #f6ad55;
+  color: #c05621;
+}
+
+/* Item tags styling */
+.badge-sm {
+  font-size: 0.65rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .menu-selection .col-lg-8 {
+    padding-right: 1rem;
+  }
+  
+  .menu-selection .col-lg-4 {
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .menu-header {
+    padding: 0.75rem;
+  }
+  
+  .menu-header h4 {
+    font-size: 1.1rem;
+  }
+  
+  .menu-header .input-group {
+    width: 240px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-selection {
+    height: auto !important;
+  }
+  
+  .menu-header .d-flex {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .menu-header .input-group {
+    width: 100% !important;
+  }
+  
+  .menu-items-container {
+    max-height: 60vh;
+  }
+}
+
+/* Loading and empty states */
+.text-center.py-5 {
+  background: white;
+  border-radius: 12px;
+  margin: 1rem 0;
+}
+
+.alert {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Disable repeated animations to avoid flicker on cart updates */
+.menu-item-card {
+  animation: none;
+}
+
+/* Hover effects for better UX */
+.menu-selection .row.g-3 .col:nth-child(odd) .menu-item-card,
+.menu-selection .row.g-3 .col:nth-child(even) .menu-item-card {
+  animation: none;
+}
